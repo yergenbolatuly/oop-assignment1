@@ -58,4 +58,41 @@ public class Course {
         this(title, credits, DEF_FEE, DEF_CAPACITY);
     }
 
+    public int getID() {
+        return id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public int getCredits() {
+        return credits;
+    }
+
+    public double getFee() {
+        return fee;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+
+    public int getEnrolled() {
+        return enrolled;
+    }
+
+    public boolean isFinished() {
+        return finished;
+    }
+
+    @Override
+    public String toString() {
+        return "#" + id + " " + title + " | credits: " + credits
+            + " | fee: " + fee + " | students: " + enrolled + "/" + capacity
+            + " | finished: " + finished;
+    }
+    
+
+
 }
