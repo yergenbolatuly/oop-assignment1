@@ -44,4 +44,75 @@ public class University {
             System.out.println(courses[i]);
         }
     }
+
+    public boolean removeById(int id) {
+        for (int i = 0; i < count; i++) {
+            if (courses[i].getID() == id) {
+                for (int j = i; j < count - 1; j++) {
+                    courses[j] = courses[j + 1];
+                }
+                courses[count - 1] = null;
+                count--;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public Course findById(int id) {
+        for (int i = 0; i < count; i++) {
+            if (courses[i].getID() == id) {
+                return courses[i];
+            }
+        }
+        return null;
+    }
+
+    public Course findByTitle(String title) {
+        for (int i = 0; i < count; i++) {
+            if (courses[i].getTitle().equalsIgnoreCase(title)) {
+                return courses[i];
+            }
+        }
+        return null;
+    }
+
+    public double averageFee() {
+        if (count == 0) {
+            return 0;
+        }
+        double sum = 0;
+        for (int i = 0; i < count; i++) {
+            sum += courses[i].getFee();
+        }
+        return sum / count;
+    }
+
+    public int totalEnrolled() {
+        int total = 0;
+        for (int i = 0; i < count; i++) {
+            total += courses[i].getEnrolled();
+        }
+        return total;
+    }
+
+    public Course[] getAvailableCourses() {
+        int available = 0;
+        for (int i = 0; i < count; i++) {
+            if (!courses[i].isFull() && !courses[i].isFinished()) {
+                available++;
+            }
+        }
+
+        Course[] result = new Course[available];
+        int index = 0;
+        for (int i = 0; i < count; i++) {
+            if (!courses[i].isFull() && !courses[i].isFinished()) {
+                result[index] = courses[i];
+                index++;
+            }
+        }
+        return result;
+    }
+
 }
