@@ -3,6 +3,9 @@ public class Course {
     private static final int DEF_CAPACITY = 30;
     private static final double DEF_FEE = 50000;
 
+    private static int nextID = 1;
+    private final int id;
+
     private String title;
     private int credits;
     private double fee;
@@ -39,6 +42,20 @@ public class Course {
             throw new IllegalArgumentException("Capacity must not be less than enrolled students");
         }
         this.capacity = capacity;
+    }
+
+    public Course(String title, int credits, double fee, int capacity) {
+        setTitle(title);
+        setCredits(credits);
+        setFee(fee);
+        setCapacity(capacity);
+        this.enrolled = 0;
+        this.finished = false;
+        this.id = nextID++;
+    }
+
+    public Course(String title, int credits) {
+        this(title, credits, DEF_FEE, DEF_CAPACITY);
     }
 
 }
