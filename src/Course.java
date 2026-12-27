@@ -89,10 +89,43 @@ public class Course {
     @Override
     public String toString() {
         return "#" + id + " " + title + " | credits: " + credits
-            + " | fee: " + fee + " | students: " + enrolled + "/" + capacity
-            + " | finished: " + finished;
+                + " | fee: " + fee + " | students: " + enrolled + "/" + capacity
+                + " | finished: " + finished;
     }
-    
 
+    public boolean isFull() {
+        return enrolled == capacity;
+    }
+
+    public boolean enroll() {
+        if (finished || isFull()) {
+            return false;
+        }
+        enrolled++;
+        return true;
+    }
+
+    public boolean drop() {
+        if (enrolled == 0) {
+            return false;
+        }
+        enrolled--;
+        return true;
+    }
+
+    public boolean finish() {
+        if (finished) {
+            return false;
+        }
+        finished = true;
+        return true;
+    }
+
+    public void applyDiscount(double percent) {
+        if (percent < 0 || percent > 100) {
+            throw new IllegalArgumentException("Discount must be from 0 to 100");
+        }
+        fee = fee - fee * percent / 100;
+    }
 
 }
